@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE CLAUDE CODE - Proxy Workspace v5.0</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'id', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .font-tech { font-family: 'Orbitron', sans-serif; }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Tema Warna */
+        .theme-dark {
+            --bg-main: #020617; --bg-card: #0f172a; --bg-header: rgba(15, 23, 42, 0.95);
+            --border-color: #334155; --text-main: #f8fafc; --text-muted: #94a3b8;
+            --bg-input: #020617; --accent-amber: #f59e0b; --medical-cyan: #06b6d4;
+        }
+        
+        .theme-light {
+            --bg-main: #f1f5f9; --bg-card: #ffffff; --bg-header: rgba(255, 255, 255, 0.95);
+            --border-color: #cbd5e1; --text-main: #0f172a; --text-muted: #334155;
+            --bg-input: #f8fafc; --accent-amber: #d97706; --medical-cyan: #0891b2;
+        }
+
+        /* Tooltip Holografik Informatif */
+        .holo-tooltip {
+            position: fixed; background: rgba(15, 23, 42, 0.98); border: 2px solid var(--medical-cyan);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4), inset 0 0 10px rgba(6, 182, 212, 0.2);
+            color: #ffffff; padding: 14px; border-radius: 12px; font-size: 13px;
+            font-family: 'JetBrains Mono', monospace; z-index: 9999; display: none;
+            pointer-events: none; max-width: 320px; backdrop-filter: blur(12px); line-height: 1.5; text-align: justify;
+        }
+
+        .drag-handle { cursor: move; user-select: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hidden-ui { display: none !important; }
+
+        /* Animasi Orbit Atom */
+        .orbit-ring { position: absolute; border-radius: 50%; border: 3px dashed; opacity: 0.8; }
+        .orbit-ring-1 { width: 100%; height: 100%; border-color: #06b6d4 transparent #06b6d4 transparent; animation: spin1 5s linear infinite; }
+        .orbit-ring-2 { width: 115%; height: 115%; border-color: transparent #f59e0b transparent #f59e0b; animation: spin2 7s linear infinite; }
+        .orbit-ring-3 { width: 130%; height: 130%; border-color: #ec4899 transparent #ec4899 transparent; animation: spin3 9s linear infinite; }
+        
+        @keyframes spin1 { 0% { transform: rotateX(70deg) rotateY(20deg) rotateZ(0deg); } 100% { transform: rotateX(70deg) rotateY(20deg) rotateZ(360deg); } }
+        @keyframes spin2 { 0% { transform: rotateX(70deg) rotateY(-40deg) rotateZ(0deg); } 100% { transform: rotateX(70deg) rotateY(-40deg) rotateZ(-360deg); } }
+        @keyframes spin3 { 0% { transform: rotateX(20deg) rotateY(70deg) rotateZ(0deg); } 100% { transform: rotateX(20deg) rotateY(70deg) rotateZ(360deg); } }
+
+        /* Animasi Kucing Siber Universal */
+        @keyframes blinkL { 0%, 85%, 100% { transform: scaleY(1); } 90% { transform: scaleY(0.05); } }
+        @keyframes blinkR { 0%, 35%, 100% { transform: scaleY(1); } 40% { transform: scaleY(0.05); } }
+        @keyframes earL { 0%, 80%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-18deg); } }
+        @keyframes earR { 0%, 30%, 100% { transform: rotate(0deg); } 40% { transform: rotate(18deg); } }
+        .eye-left { transform-origin: 35px 50px; animation: blinkL 3.5s infinite; }
+        .eye-right { transform-origin: 65px 50px; animation: blinkR 3.5s infinite; }
+        .ear-left { transform-origin: 25px 35px; animation: earL 4s infinite ease-in-out; }
+        .ear-right { transform-origin: 75px 35px; animation: earR 4.5s infinite ease-in-out; }
+
+        /* Animasi Latar Belakang Khas Siber */
+        @keyframes technology-scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        @keyframes drift-slow-motion { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(0.3deg); } }
+        .screensaver-grid { background-image: linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px); background-size: 50px 50px; }
+        .sc-scanline-animation { animation: technology-scanline 7s linear infinite; }
+        .sc-drift-animation { animation: drift-slow-motion 5.5s ease-in-out infinite; }
+
+        /* Kustomisasi Google Translate Wrap */
+        .translate-wrapper select.goog-te-combo { width: 100% !important; height: 100% !important; position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 50; }
+        .goog-te-gadget .goog-logo-link { display: none !important; }
+        .goog-te-gadget { color: transparent !important; font-size:0px !important; margin: 0 !important; padding: 0 !important; }
+        body { top: 0px !important; position: static !important; }
+        .skiptranslate iframe { display: none !important; }
+    </style>
+</head>
+<body id="appBody" class="theme-dark bg-[var(--bg-main)] text-[var(--text-main)] p-2 md:p-4 lg:p-6 min-h-screen flex flex-col justify-between overflow-x-hidden relative pb-24">
+
+    <div id="holoTooltipBox" class="holo-tooltip shadow-2xl block md:block"></div>
+
+    <!-- STARTUP LOADER -->
+    <div id="startupLoader" class="fixed inset-0 z-[9999] bg-[#020714] flex flex-col items-center justify-center overflow-hidden font-tech transition-all duration-700">
+        <div class="absolute inset-0 screensaver-grid opacity-50 pointer-events-none"></div>
+        <div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-30 sc-scanline-animation pointer-events-none"></div>
+        <div class="z-10 text-center sc-drift-animation flex flex-col items-center px-6">
+            <div class="mb-6 drop-shadow-[0_0_25px_rgba(6,182,212,0.8)] relative flex items-center justify-center w-[170px] h-[170px]">
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                    <div class="orbit-ring orbit-ring-1"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <div class="orbit-ring orbit-ring-3"></div>
+                </div>
+                <svg class="relative z-10 w-[130px] h-[130px]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <g class="ear-left"><polygon points="25,45 10,10 45,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="25,38 16,18 38,30" fill="#f472b6"/></g>
+                    <g class="ear-right"><polygon points="75,45 90,10 55,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="75,38 84,18 62,30" fill="#f472b6"/></g>
+                    <circle cx="50" cy="55" r="38" fill="#f8fafc" stroke="#06b6d4" stroke-width="2.5"/>
+                    <path d="M 14 42 Q 50 25 86 42" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="50" cy="33" r="12" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/><circle cx="50" cy="33" r="4" fill="#020617"/><circle cx="44" cy="27" r="2" fill="#ffffff"/> 
+                    <g class="eye-left"><ellipse cx="35" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="33" cy="48" r="2" fill="#ffffff"/><path d="M 28 45 Q 35 40 42 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                    <g class="eye-right"><ellipse cx="65" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="63" cy="48" r="2" fill="#ffffff"/><path d="M 58 45 Q 65 40 72 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                    <ellipse cx="25" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/><ellipse cx="75" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+                    <polygon points="47,60 53,60 50,64" fill="#f472b6"/>
+                    <path d="M 38 65 Q 44 72 50 66 Q 56 72 62 65" fill="none" stroke="#020617" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="text-lg md:text-2xl font-black text-cyan-400 mt-2 animate-pulse tracking-widest border-2 border-cyan-500/40 px-6 md:px-8 py-2.5 md:py-3 rounded-full bg-slate-950/80 shadow-[0_0_20px_rgba(6,182,212,0.3)] uppercase z-10 relative">
+                BOOTING PROXY SYSTEM v5.0...
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREENSAVER -->
+    <div id="monsoonTechScreensaver" class="hidden fixed inset-0 z-[9999] bg-[#020714] flex flex-col items-center justify-center overflow-hidden font-tech transition-all duration-700 opacity-0 select-none">
+        <div class="absolute inset-0 screensaver-grid opacity-50 pointer-events-none"></div>
+        <div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-30 sc-scanline-animation pointer-events-none"></div>
+        <div class="z-10 text-center sc-drift-animation flex flex-col items-center px-4 md:px-6">
+            <div class="mb-5 flex items-center gap-2 border-2 border-cyan-500/40 px-4 md:px-6 py-2 rounded-full bg-slate-950/80 text-cyan-400 font-mono text-xs md:text-sm tracking-[0.25em] uppercase shadow-lg z-10 relative">
+                <i class="fa-solid fa-shield-halved animate-pulse"></i> Proxy Protection Active
+            </div>
+            
+            <div class="mb-8 drop-shadow-[0_0_15px_rgba(6,182,212,0.5)] relative flex items-center justify-center w-[120px] h-[120px]">
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                    <div class="orbit-ring orbit-ring-1"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <div class="orbit-ring orbit-ring-3"></div>
+                </div>
+                <svg class="relative z-10 w-[90px] h-[90px]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <g class="ear-left"><polygon points="25,45 10,10 45,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="25,38 16,18 38,30" fill="#f472b6"/></g>
+                    <g class="ear-right"><polygon points="75,45 90,10 55,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="75,38 84,18 62,30" fill="#f472b6"/></g>
+                    <circle cx="50" cy="55" r="38" fill="#f8fafc" stroke="#06b6d4" stroke-width="2.5"/>
+                    <path d="M 14 42 Q 50 25 86 42" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="50" cy="33" r="12" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/><circle cx="50" cy="33" r="4" fill="#020617"/><circle cx="44" cy="27" r="2" fill="#ffffff"/> 
+                    <g class="eye-left"><ellipse cx="35" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="33" cy="48" r="2" fill="#ffffff"/><path d="M 28 45 Q 35 40 42 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                    <g class="eye-right"><ellipse cx="65" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="63" cy="48" r="2" fill="#ffffff"/><path d="M 58 45 Q 65 40 72 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                    <ellipse cx="25" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/><ellipse cx="75" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+                    <polygon points="47,60 53,60 50,64" fill="#f472b6"/>
+                    <path d="M 38 65 Q 44 72 50 66 Q 56 72 62 65" fill="none" stroke="#020617" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div id="scClockDisplay" class="text-5xl sm:text-7xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-cyan-500 tracking-wider filter drop-shadow-[0_0_30px_rgba(6,182,212,0.6)] z-10 relative">00:00:00</div>
+            <div class="mt-4 flex flex-col md:flex-row items-center justify-center gap-2 md:gap-4 text-slate-200 font-medium tracking-widest text-sm md:text-xl border-t-2 border-b-2 border-cyan-500/40 py-2 md:py-3 px-4 md:px-8 bg-slate-900/60 backdrop-blur-sm w-full md:w-auto z-10 relative">
+                <span id="scDateDisplay" class="text-center">Memuat...</span>
+                <div class="hidden md:block w-[2px] h-4 md:h-6 bg-cyan-500/40"></div>
+                <span id="scTimezoneDisplay" class="text-xs md:text-sm font-mono font-black text-cyan-400 bg-slate-950 px-2 py-1 rounded border border-cyan-500/30">TZ</span>
+            </div>
+            <div class="mt-12 text-slate-500 font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase animate-pulse text-center z-10 relative">
+                <i class="fa-solid fa-computer-mouse"></i> Gerakkan Kursor / Sentuh Untuk Kembali
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN UI -->
+    <div id="mainDashboardInterface" class="w-full flex flex-col justify-between flex-1 gap-4 md:gap-5">
+        
+        <header class="w-full bg-[var(--bg-header)] backdrop-blur-md p-3 md:p-4 rounded-2xl border-2 border-[var(--border-color)] grid grid-cols-1 md:grid-cols-3 gap-4 items-center shadow-md z-40 relative">
+            <div class="flex items-center gap-3 justify-start">
+                <div class="p-2.5 md:p-3.5 bg-slate-950 rounded-xl border-2 border-cyan-800 shrink-0 shadow-inner custom-holo-trigger" data-holo="Grup Kendali Utama Proxy: Menyediakan akses manajemen penyedia AI, routing model, dan log sistem.">
+                    <i class="fa-solid fa-network-wired text-cyan-400 text-2xl md:text-4xl animate-pulse"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-tech text-base lg:text-xl xl:text-3xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[var(--text-main)] via-cyan-400 to-blue-600 leading-tight uppercase flex items-center gap-2 flex-wrap">
+                        <span>FREE CLAUDE CODE</span>
+                        <span class="text-[9px] md:text-xs lg:text-sm font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 md:px-2 md:py-0.5 rounded-md border border-amber-500/50 flex-shrink-0 tracking-normal shadow-sm mt-1 sm:mt-0">Ver. 5.0</span>
+                    </h1>
+                    <p class="text-[9px] md:text-xs font-mono text-[var(--text-muted)] mt-0.5 md:mt-1 uppercase tracking-wider flex items-center gap-1.5 font-bold">
+                        <span class="inline-block w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-emerald-500 animate-ping"></span> 
+                        <span class="truncate">Proxy Administrator Hub (Port: 8082)</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex justify-center w-full order-last md:order-none col-span-1 md:col-span-1">
+                <div class="w-full md:w-auto bg-slate-950/90 border-2 border-[var(--border-color)] py-2 px-6 rounded-xl shadow-sm font-tech text-center flex flex-col justify-center items-center custom-holo-trigger" data-holo="Waktu Sinkronisasi Lokal Server.">
+                    <div id="lbl-real-day" class="text-[9px] md:text-[10px] lg:text-xs font-black text-slate-400 tracking-wider uppercase">Memuat...</div>
+                    <div class="text-base md:text-lg lg:text-xl font-black text-cyan-400 mt-1 flex items-center justify-center gap-1.5 font-mono drop-shadow-md">
+                        <i class="fa-solid fa-clock text-xs md:text-sm text-cyan-500"></i>
+                        <span id="lbl-real-clock">00:00:00</span> <span id="lbl-timezone" class="text-[9px] md:text-[10px] lg:text-xs text-slate-500 font-bold">TZ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 justify-center md:justify-end h-10 md:h-11">
+                <div class="translate-wrapper relative overflow-hidden bg-slate-950 border-2 border-[var(--border-color)] text-cyan-400 rounded-xl h-full flex items-center justify-center px-3 hover:border-cyan-400 transition-colors shadow-md flex-1 md:flex-none custom-holo-trigger" data-holo="Alih Bahasa Antarmuka.">
+                    <i class="fa-solid fa-globe text-cyan-400 mr-1.5 pointer-events-none"></i>
+                    <span class="text-[10px] md:text-[11px] font-mono font-black pointer-events-none">TRANSLATE</span>
+                    <div id="google_translate_element" class="absolute inset-0 opacity-0 z-20"></div>
+                </div>
+                
+                <button type="button" onclick="toggleThemeMode()" class="bg-slate-950 border-2 border-[var(--border-color)] text-[10px] md:text-[11px] font-mono font-black px-2 md:px-3 rounded-xl text-amber-400 hover:border-amber-400 flex items-center justify-center gap-1.5 shadow-md flex-1 md:flex-none h-full custom-holo-trigger transition-colors" data-holo="Beralih Mode Antarmuka (Dark/Light).">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i> <span id="themeText" class="hidden sm:inline">DARK</span>
+                </button>
+                
+                <button type="button" onclick="openCreatorModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-[10px] md:text-[11px] font-mono font-black px-2 md:px-3 rounded-xl border-2 border-[var(--border-color)] transition-colors flex items-center justify-center gap-1.5 flex-1 md:flex-none shadow-md h-full custom-holo-trigger" data-holo="Identitas Pengembang UI: Mohamad Hartadi (Adi).">
+                    <i class="fa-solid fa-user-gear text-cyan-400 text-sm"></i> <span class="hidden sm:inline">CREATOR</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="w-full flex flex-col lg:flex-row gap-4 md:gap-6 items-start relative mt-1 md:mt-2 flex-1">
+            <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-6 z-30">
+                <div class="bg-[var(--bg-card)] p-3 md:p-4 rounded-2xl border-2 border-[var(--border-color)] space-y-3 md:space-y-4 shadow-xl">
+                    <h2 class="text-[10px] md:text-xs font-black text-cyan-500 font-mono uppercase tracking-wider mb-2 md:mb-3 px-1"><i class="fa-solid fa-server mr-1"></i> Navigasi Sistem</h2>
+                    <nav class="flex flex-row overflow-x-auto lg:flex-col gap-2 lg:gap-0 lg:space-y-2 text-xs font-mono font-bold pb-2 lg:pb-0 hide-scrollbar" id="categoryNav">
+                        <button onclick="switchTab('dashboard', this)" class="nav-btn whitespace-nowrap flex-shrink-0 lg:w-full text-left px-4 py-2.5 md:py-3 rounded-xl bg-cyan-600 text-white flex items-center transition-colors shadow-md custom-holo-trigger" data-holo="Dashboard analitik metrik dan Help System Proxy.">
+                            <i class="fa-solid fa-chart-line w-6 text-center"></i> Dasbor Utama
+                        </button>
+                        <button onclick="switchTab('providers', this)" class="nav-btn whitespace-nowrap flex-shrink-0 lg:w-full text-left px-4 py-2.5 md:py-3 rounded-xl text-[var(--text-main)] hover:bg-cyan-500/10 flex items-center transition-colors border border-transparent custom-holo-trigger" data-holo="Manajemen API Key untuk Gemini, DeepSeek, NVIDIA NIM, dll.">
+                            <i class="fa-solid fa-key w-6 text-center text-amber-500"></i> Provider API Keys
+                        </button>
+                        <button onclick="switchTab('routing', this)" class="nav-btn whitespace-nowrap flex-shrink-0 lg:w-full text-left px-4 py-2.5 md:py-3 rounded-xl text-[var(--text-main)] hover:bg-cyan-500/10 flex items-center transition-colors border border-transparent custom-holo-trigger" data-holo="Pengaturan Tier Model: Opus, Sonnet, dan Haiku fallback.">
+                            <i class="fa-solid fa-route w-6 text-center text-purple-400"></i> Model Routing
+                        </button>
+                        <button onclick="switchTab('logs', this)" class="nav-btn whitespace-nowrap flex-shrink-0 lg:w-full text-left px-4 py-2.5 md:py-3 rounded-xl text-[var(--text-main)] hover:bg-cyan-500/10 flex items-center transition-colors border border-transparent custom-holo-trigger" data-holo="Terminal Log: Pantau lalu lintas dan latensi server proxy.">
+                            <i class="fa-solid fa-terminal w-6 text-center text-emerald-500"></i> Terminal Logs
+                        </button>
+                    </nav>
+                </div>
+            </aside>
+
+            <section class="flex-1 w-full bg-[var(--bg-card)] rounded-2xl border-2 border-[var(--border-color)] shadow-xl p-3 md:p-5 lg:p-6 overflow-hidden min-h-[450px] lg:min-h-[500px] flex flex-col relative">
+                <div id="tab-dashboard" class="tab-content flex-1 animate-fade-in overflow-y-auto pr-1 md:pr-2 hide-scrollbar">
+                    <div class="flex items-center gap-2 mb-4 md:mb-6 border-b border-slate-700 pb-2 md:pb-3">
+                        <i class="fa-solid fa-satellite-dish text-cyan-400 text-xl md:text-2xl animate-pulse"></i>
+                        <h2 class="text-base sm:text-lg md:text-2xl font-tech font-black text-[var(--text-main)] uppercase tracking-widest truncate">METRIK PROXY v5.0</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-6">
+                        <div class="border-2 border-cyan-500/40 p-4 md:p-6 rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 text-center relative overflow-hidden shadow-inner custom-holo-trigger" data-holo="Total API Request yang ditangani sesi ini.">
+                            <i class="fa-solid fa-bolt text-5xl md:text-6xl mb-2 opacity-20 absolute -right-3 -bottom-3 text-cyan-400"></i>
+                            <h3 class="text-xs md:text-sm font-mono font-bold text-slate-400 uppercase tracking-widest">Total Request</h3>
+                            <p class="text-4xl md:text-5xl font-tech font-black text-cyan-400 mt-2 filter drop-shadow-[0_0_10px_rgba(6,182,212,0.8)]">1,402</p>
+                        </div>
+                        <div class="border-2 border-purple-500/40 p-4 md:p-6 rounded-xl bg-slate-950 text-center relative overflow-hidden shadow-inner custom-holo-trigger" data-holo="Penyedia aktif yang disetel.">
+                            <i class="fa-solid fa-plug-circle-check text-5xl md:text-6xl mb-2 opacity-20 absolute -right-3 -bottom-3 text-purple-400"></i>
+                            <h3 class="text-xs md:text-sm font-mono font-bold text-slate-400 uppercase tracking-widest">Active Providers</h3>
+                            <p class="text-4xl md:text-5xl font-tech font-black text-purple-400 mt-2 filter drop-shadow-[0_0_10px_rgba(168,85,247,0.8)]">4</p>
+                        </div>
+                        <div class="border-2 border-emerald-500/40 p-4 md:p-6 rounded-xl bg-slate-950 text-center relative overflow-hidden shadow-inner custom-holo-trigger" data-holo="Rata-rata kecepatan respon gateway.">
+                            <i class="fa-solid fa-stopwatch text-5xl md:text-6xl mb-2 opacity-20 absolute -right-3 -bottom-3 text-emerald-400"></i>
+                            <h3 class="text-xs md:text-sm font-mono font-bold text-slate-400 uppercase tracking-widest">Avg. Latency</h3>
+                            <p class="text-4xl md:text-5xl font-tech font-black text-emerald-400 mt-2 filter drop-shadow-[0_0_10px_rgba(16,185,129,0.8)]">320<span class="text-lg">ms</span></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
+                        <div class="bg-slate-900/80 p-4 md:p-5 rounded-xl border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.1)] custom-holo-trigger" data-holo="Bantuan dan Panduan Sistem Proxy.">
+                            <h3 class="text-base md:text-lg font-tech font-black text-amber-400 mb-2 border-b border-slate-700 pb-2"><i class="fa-solid fa-circle-info mr-2"></i> HELP SYSTEM & GUIDE</h3>
+                            <div class="space-y-3 text-[11px] md:text-sm font-mono text-slate-300 mt-3 text-justify leading-relaxed">
+                                <p><b class="text-cyan-400">Cara Kerja:</b> Proxy ini meneruskan lalu lintas API Anthropic (dari Claude Code) ke endpoint alternatif seperti Gemini atau Ollama.</p>
+                                <p><b class="text-purple-400">Konfigurasi VS Code:</b> Edit <code>settings.json</code>, arahkan <code>ANTHROPIC_BASE_URL</code> ke <code>http://localhost:8082</code>.</p>
+                                <p><b class="text-pink-400">Model Lokal:</b> Gunakan Ollama atau LM Studio dengan mengatur Base URL ke <code>http://127.0.0.1:11434</code> pada tab Providers.</p>
+                            </div>
+                        </div>
+
+                        <!-- PANEL PROFIL PROGRAMMER & UI/UX DENGAN MOTTO BERGULIR -->
+                        <div class="bg-slate-900/90 p-4 md:p-5 rounded-xl border-2 border-cyan-500 shadow-[0_0_20px_rgba(6,182,212,0.4),inset_0_0_15px_rgba(6,182,212,0.2)] custom-holo-trigger" data-holo="Informasi Pengembang dan Kutipan Motivasi Sistem">
+                            <h3 class="text-base md:text-lg font-tech font-black text-cyan-400 mb-3 border-b border-cyan-500/50 pb-2"><i class="fa-solid fa-code mr-2"></i> PROFIL PROGRAMMER & UI/UX</h3>
+                            <div class="flex flex-col items-center gap-4 text-center md:text-left md:flex-row md:items-start mt-2">
+                                
+                                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(6,182,212,0.6)]">
+                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                                        <div class="orbit-ring orbit-ring-1"></div>
+                                        <div class="orbit-ring orbit-ring-2"></div>
+                                        <div class="orbit-ring orbit-ring-3"></div>
+                                    </div>
+                                    <svg class="relative z-10 w-[60px] h-[60px]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                        <g class="ear-left"><polygon points="25,45 10,10 45,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="25,38 16,18 38,30" fill="#f472b6"/></g>
+                                        <g class="ear-right"><polygon points="75,45 90,10 55,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="75,38 84,18 62,30" fill="#f472b6"/></g>
+                                        <circle cx="50" cy="55" r="38" fill="#f8fafc" stroke="#06b6d4" stroke-width="2.5"/>
+                                        <path d="M 14 42 Q 50 25 86 42" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                                        <circle cx="50" cy="33" r="12" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/><circle cx="50" cy="33" r="4" fill="#020617"/><circle cx="44" cy="27" r="2" fill="#ffffff"/> 
+                                        <g class="eye-left"><ellipse cx="35" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="33" cy="48" r="2" fill="#ffffff"/><path d="M 28 45 Q 35 40 42 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                                        <g class="eye-right"><ellipse cx="65" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="63" cy="48" r="2" fill="#ffffff"/><path d="M 58 45 Q 65 40 72 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                                        <ellipse cx="25" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/><ellipse cx="75" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+                                        <polygon points="47,60 53,60 50,64" fill="#f472b6"/>
+                                        <path d="M 38 65 Q 44 72 50 66 Q 56 72 62 65" fill="none" stroke="#020617" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                
+                                <div class="w-full flex-1">
+                                    <h4 class="font-tech font-black text-cyan-300 text-sm md:text-base truncate uppercase tracking-widest">MOHAMAD HARTADI (ADI)</h4>
+                                    <p class="font-mono text-[10px] md:text-xs text-slate-400 mb-2">Software Engineer & UI/UX Architect</p>
+                                    
+                                    <div class="grid grid-cols-3 gap-2 w-full mt-2 font-mono">
+                                        <a href="https://www.facebook.com/m.hartadi" target="_blank" class="flex flex-col items-center justify-center bg-blue-950/40 border border-blue-500/50 hover:bg-blue-900/60 text-blue-400 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold transition-colors">
+                                            <i class="fa-brands fa-facebook text-sm md:text-base mb-0.5"></i> FB Profil
+                                        </a>
+                                        <a href="https://newbieonline7.blogspot.com/" target="_blank" class="flex flex-col items-center justify-center bg-amber-950/40 border border-amber-500/50 hover:bg-amber-900/60 text-amber-400 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold transition-colors">
+                                            <i class="fa-solid fa-globe text-sm md:text-base mb-0.5"></i> Web Blog
+                                        </a>
+                                        <a href="https://wa.me/6282231036047" target="_blank" class="flex flex-col items-center justify-center bg-emerald-950/40 border border-emerald-500/50 hover:bg-emerald-900/60 text-emerald-400 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold transition-colors">
+                                            <i class="fa-brands fa-whatsapp text-sm md:text-base mb-0.5"></i> No. WA
+                                        </a>
+                                    </div>
+                                    
+                                    <!-- CONTAINER MOTTO ROTATIF -->
+                                    <div id="mottoContainer" class="mt-3 w-full bg-slate-950/60 border-l-2 border-cyan-500 p-2 rounded-r flex items-center justify-center min-h-[44px] transition-opacity duration-500 opacity-0 shadow-inner">
+                                        <p id="mottoText" class="text-[10px] md:text-[11px] font-mono text-cyan-200 text-center italic leading-tight"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-providers" class="tab-content hidden-ui flex flex-col h-full">
+                    <div class="flex items-center gap-2 border-b border-amber-500/50 pb-2 md:pb-3 mb-3 md:mb-4">
+                        <h2 class="text-base md:text-xl font-tech font-black uppercase text-amber-500"><i class="fa-solid fa-key mr-2"></i> Provider API Configuration</h2>
+                    </div>
+                    
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-4 font-mono text-[11px] md:text-sm overflow-y-auto hide-scrollbar h-[350px]">
+                        <div><label class="text-slate-400 font-bold mb-1 block">NVIDIA_NIM_API_KEY</label><input type="text" placeholder="nvapi-..." class="w-full p-2.5 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-amber-400 outline-none"><p class="mt-1 text-[10px] text-slate-500">Dapatkan kunci dari build.nvidia.com</p></div>
+                        <div><label class="text-slate-400 font-bold mb-1 block">GEMINI_API_KEY</label><input type="text" placeholder="AIzaSy..." class="w-full p-2.5 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-amber-400 outline-none"></div>
+                        <div><label class="text-slate-400 font-bold mb-1 block">DEEPSEEK_API_KEY</label><input type="text" placeholder="sk-..." class="w-full p-2.5 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-amber-400 outline-none"></div>
+                        <div><label class="text-slate-400 font-bold mb-1 block">OLLAMA_BASE_URL</label><input type="text" value="http://127.0.0.1:11434" class="w-full p-2.5 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-amber-400 outline-none"></div>
+                        <button class="w-full bg-amber-600 hover:bg-amber-500 text-white font-tech font-black py-3 rounded-xl mt-4 transition-all">SIMPAN PROVIDER</button>
+                    </div>
+                </div>
+
+                <div id="tab-routing" class="tab-content hidden-ui flex flex-col h-full">
+                    <div class="flex items-center gap-2 border-b border-purple-500/50 pb-2 md:pb-3 mb-3 md:mb-4">
+                        <h2 class="text-base md:text-xl font-tech font-black uppercase text-purple-400"><i class="fa-solid fa-route mr-2"></i> Per-Tier Model Routing</h2>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 grid grid-cols-1 gap-6 font-mono text-[11px] md:text-sm">
+                        <div><label class="text-slate-400 font-bold mb-1 block">Opus Model (Tugas Kompleks)</label><select class="w-full p-3 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-purple-400 outline-none"><option value="">(Fallback Utama)</option><option value="nvidia_nim/nvi3-super-120b" selected>NVIDIA NIM (Nemotron 120B)</option></select></div>
+                        <div><label class="text-slate-400 font-bold mb-1 block">Sonnet Model (Coding Standar)</label><select class="w-full p-3 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-purple-400 outline-none"><option value="">(Fallback Utama)</option><option value="gemini/gemini-flash" selected>Gemini Flash 3.1</option></select></div>
+                        <div><label class="text-slate-400 font-bold mb-1 block">Haiku Model (Respon Cepat)</label><select class="w-full p-3 bg-slate-950 border border-slate-600 rounded-lg text-white focus:border-purple-400 outline-none"><option value="">(Fallback Utama)</option><option value="ollama/llama3" selected>Ollama Local (Llama3)</option></select></div>
+                        <button class="w-full bg-purple-700 hover:bg-purple-600 text-white font-tech font-black py-3 rounded-xl transition-all">TERAPKAN ROUTING</button>
+                    </div>
+                </div>
+
+                <div id="tab-logs" class="tab-content hidden-ui flex flex-col h-full">
+                    <div class="flex items-center justify-between border-b border-emerald-500/50 pb-2 md:pb-3 mb-3 md:mb-4">
+                        <h2 class="text-base md:text-xl font-tech font-black uppercase text-emerald-400"><i class="fa-solid fa-terminal mr-2"></i> Live Traffic Logs</h2>
+                        <button onclick="clearLogs()" class="text-xs text-slate-400 hover:text-white border border-slate-600 px-2 py-1 rounded">Clear</button>
+                    </div>
+                    <div id="logContainer" class="bg-slate-950 p-4 rounded-xl border border-slate-700 font-mono text-[10px] md:text-xs text-slate-300 flex-1 overflow-y-auto space-y-2 h-[350px]">
+                        <div class="text-emerald-400">>> Proxy server initialized on port 8082</div>
+                        <div class="text-slate-500">>> Waiting for Claude Code or Codex requests...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- FLOATING CHATBOT & BUTTONS -->
+    <div class="fixed bottom-4 right-4 md:bottom-5 md:right-5 z-[900] flex flex-row items-center gap-2 pointer-events-none font-mono">
+        
+        <div id="chatWindow" class="absolute bottom-14 md:bottom-16 right-0 w-[calc(100vw-2rem)] max-w-[380px] sm:w-[400px] h-[65vh] md:h-[70vh] max-h-[550px] bg-slate-900 border-2 border-cyan-500 rounded-2xl flex-col hidden overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.3)] pointer-events-auto">
+            <!-- HEADER CHATBOT DIPERBARUI: JAM LEBIH BESAR & WARNA MENARIK -->
+            <div class="bg-gradient-to-r from-slate-950 to-slate-900 p-3 md:p-4 border-b-2 border-cyan-500 shadow-md shrink-0 flex flex-col gap-2 relative">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-start gap-3 w-full">
+                        <div class="relative w-[50px] h-[50px] shrink-0 flex items-center justify-center mt-1">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                                <div class="orbit-ring orbit-ring-1"></div>
+                                <div class="orbit-ring orbit-ring-2"></div>
+                                <div class="orbit-ring orbit-ring-3"></div>
+                            </div>
+                            <svg class="relative z-10 w-[35px] h-[35px]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <g class="ear-left"><polygon points="25,45 10,10 45,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="25,38 16,18 38,30" fill="#f472b6"/></g>
+                                <g class="ear-right"><polygon points="75,45 90,10 55,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="75,38 84,18 62,30" fill="#f472b6"/></g>
+                                <circle cx="50" cy="55" r="38" fill="#f8fafc" stroke="#06b6d4" stroke-width="2.5"/>
+                                <path d="M 14 42 Q 50 25 86 42" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="50" cy="33" r="12" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/><circle cx="50" cy="33" r="4" fill="#020617"/><circle cx="44" cy="27" r="2" fill="#ffffff"/> 
+                                <g class="eye-left"><ellipse cx="35" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="33" cy="48" r="2" fill="#ffffff"/><path d="M 28 45 Q 35 40 42 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                                <g class="eye-right"><ellipse cx="65" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="63" cy="48" r="2" fill="#ffffff"/><path d="M 58 45 Q 65 40 72 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                                <ellipse cx="25" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/><ellipse cx="75" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+                                <polygon points="47,60 53,60 50,64" fill="#f472b6"/>
+                                <path d="M 38 65 Q 44 72 50 66 Q 56 72 62 65" fill="none" stroke="#020617" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="flex-1">
+                            <h4 class="font-tech text-[10px] md:text-sm font-black text-cyan-400 tracking-wide">PROXYBOT TERMINAL</h4>
+                            <span class="text-[8px] md:text-[10px] font-mono text-emerald-400 block font-black mb-1">● FCC ASSISTANT V5.0</span>
+                            
+                            <!-- JAM & TANGGAL: Font Besar & Menarik -->
+                            <div class="flex flex-col bg-slate-950/60 p-1.5 md:p-2 rounded border border-cyan-800 shadow-inner w-fit">
+                                <span class="text-[9px] md:text-[11px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400 tracking-wider uppercase mb-0.5" id="chatDate">Memuat...</span>
+                                <span class="text-sm md:text-lg font-black font-tech text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400 drop-shadow-md leading-none" id="chatTime">00:00:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="toggleChatWindow()" class="text-slate-400 hover:text-red-400 px-2 py-0.5 cursor-pointer font-black text-xl md:text-2xl leading-none">&minus;</button>
+                </div>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-3 overflow-y-auto space-y-3 font-mono text-xs sm:text-sm text-white bg-slate-950">
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700 max-w-[95%] leading-relaxed text-justify shadow-md">
+                    <span class="text-cyan-400 text-[10px] md:text-xs block font-black mb-2 border-b border-cyan-900 pb-1.5"><i class="fa-solid fa-terminal"></i> ASSISTANT ONLINE:</span>
+                    Halo! Ketik perintah panduan interaktif berikut ini untuk mendapatkan bantuan:
+                    <div class="mt-2 space-y-2">
+                        <div class="flex items-start gap-2 bg-slate-950 p-1.5 rounded border-l-2 border-amber-500 shadow-sm">
+                            <span class="text-[9px] md:text-[10px] bg-amber-900/40 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/50 font-bold shrink-0">"cara setting gemini"</span>
+                            <span class="text-[9px] md:text-[10px] text-amber-100/80 leading-tight">Panduan setup API Key Gemini Studio.</span>
+                        </div>
+                        <div class="flex items-start gap-2 bg-slate-950 p-1.5 rounded border-l-2 border-purple-500 shadow-sm">
+                            <span class="text-[9px] md:text-[10px] bg-purple-900/40 text-purple-300 px-1.5 py-0.5 rounded border border-purple-500/50 font-bold shrink-0">"apa itu routing"</span>
+                            <span class="text-[9px] md:text-[10px] text-purple-100/80 leading-tight">Penjelasan sistem tier model fallback.</span>
+                        </div>
+                        <div class="flex items-start gap-2 bg-slate-950 p-1.5 rounded border-l-2 border-pink-500 shadow-sm">
+                            <span class="text-[9px] md:text-[10px] bg-pink-900/40 text-pink-300 px-1.5 py-0.5 rounded border border-pink-500/50 font-bold shrink-0">"port default"</span>
+                            <span class="text-[9px] md:text-[10px] text-pink-100/80 leading-tight">Info port koneksi server dan VS Code.</span>
+                        </div>
+                    </div>
+                    
+                    <!-- TOMBOL SHORTCUT PROGRAMMER -->
+                    <button onclick="handleProgrammerShortcut()" class="mt-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-[10px] md:text-xs px-3 py-1.5 rounded-lg border border-cyan-400 font-bold shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all transform hover:scale-105 active:scale-95 flex items-center gap-1.5 w-max">
+                        <i class="fa-solid fa-user-astronaut"></i> Kontak Profil Programmer
+                    </button>
+                </div>
+            </div>
+
+            <form class="p-2.5 bg-slate-900 border-t border-slate-800 flex gap-2 shrink-0" onsubmit="handleChatSubmit(event)">
+                <input type="text" id="chatInput" autocomplete="off" placeholder="Ketik perintah..." class="flex-1 w-0 bg-slate-950 border-2 border-slate-700 rounded-xl px-3 py-2 text-xs md:text-sm text-white focus:outline-none focus:border-cyan-400 font-bold">
+                <button type="submit" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-xl font-black cursor-pointer"><i class="fa-solid fa-paper-plane text-sm"></i></button>
+            </form>
+        </div>
+
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <button onclick="document.getElementById('helpModal').classList.remove('hidden')" class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-slate-950 border-2 border-amber-500 text-amber-400 flex items-center justify-center shadow-2xl cursor-pointer hover:scale-110 transition-transform custom-holo-trigger" data-holo="Buka Help System (Fitur, Penggunaan, & Kredit).">
+                <i class="fa-solid fa-circle-question text-sm md:text-lg"></i>
+            </button>
+            <button onclick="triggerScreensaverManual()" class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-slate-950 border-2 border-cyan-500 text-cyan-400 flex items-center justify-center shadow-2xl cursor-pointer hover:scale-110 transition-transform custom-holo-trigger" data-holo="Aktifkan Screensaver Mode Pelindung.">
+                <i class="fa-solid fa-desktop text-sm md:text-lg"></i>
+            </button>
+            <button onclick="toggleChatWindow()" class="h-12 w-12 md:h-14 md:w-14 rounded-full bg-gradient-to-r from-cyan-600 to-cyan-400 border-2 border-white flex items-center justify-center text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.8)] cursor-pointer hover:scale-105 transition-transform relative custom-holo-trigger" data-holo="Buka Asisten Digital ProxyBot.">
+                <i class="fa-solid fa-comments text-xl md:text-2xl"></i>
+                <span class="absolute top-0 right-0 h-3 w-3 md:h-3.5 md:w-3.5 bg-emerald-400 rounded-full border-2 border-white animate-ping"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- HELP SYSTEM MODAL -->
+    <div id="helpModal" class="fixed inset-0 z-[1200] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 select-none">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-[0_0_50px_rgba(245,158,11,0.4)] relative">
+            <div class="bg-gradient-to-r from-slate-950 to-slate-900 p-4 border-b-2 border-amber-500 flex justify-between items-center shrink-0">
+                <h3 class="text-lg md:text-xl font-black font-tech text-amber-400 flex items-center gap-2"><i class="fa-solid fa-book-journal-whills"></i> HELP SYSTEM & GUIDE</h3>
+                <button onclick="document.getElementById('helpModal').classList.add('hidden')" class="text-slate-400 hover:text-red-500 text-2xl font-black px-2 cursor-pointer">&times;</button>
+            </div>
+            
+            <div class="p-4 overflow-y-auto flex-1 font-mono text-[10px] md:text-xs">
+                <div class="overflow-x-auto rounded-lg border border-slate-700 shadow-md">
+                    <table class="w-full text-left border-collapse min-w-[500px]">
+                        <thead>
+                            <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider text-[9px] md:text-[11px]">
+                                <th class="p-3 border-b-2 border-slate-700 font-bold w-1/4">Kategori Modul</th>
+                                <th class="p-3 border-b-2 border-slate-700 font-bold w-1/3">Fitur & Fungsi Utama</th>
+                                <th class="p-3 border-b-2 border-slate-700 font-bold">Cara Pengoperasian</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr class="border-b border-slate-800/50 bg-cyan-950/20 hover:bg-cyan-950/40 transition-colors">
+                                <td class="p-3 align-top"><span class="bg-cyan-900 text-cyan-300 px-2 py-1 rounded font-bold border border-cyan-700 block text-center w-max"><i class="fa-solid fa-server mr-1"></i> PROXY BASE</span></td>
+                                <td class="p-3 align-top border-l border-slate-800/50 text-cyan-100">Menjembatani Anthropic CLI dengan provider AI 3rd-party untuk bypass autentikasi standar.</td>
+                                <td class="p-3 align-top border-l border-slate-800/50">Di terminal jalankan server. Arahkan base URL <code>Claude Code</code> ke <code class="bg-slate-950 text-cyan-400 px-1 rounded shadow-inner">http://127.0.0.1:8082</code> di editor Anda.</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50 bg-amber-950/20 hover:bg-amber-950/40 transition-colors">
+                                <td class="p-3 align-top"><span class="bg-amber-900 text-amber-300 px-2 py-1 rounded font-bold border border-amber-700 block text-center w-max"><i class="fa-solid fa-key mr-1"></i> PROVIDERS</span></td>
+                                <td class="p-3 align-top border-l border-slate-800/50 text-amber-100">Manajemen kunci rahasia API (API Keys) dari Gemini, NVIDIA, DeepSeek, maupun model lokal Ollama.</td>
+                                <td class="p-3 align-top border-l border-slate-800/50">Klik Tab <b>Provider API Keys</b>, isi kolom yang dibutuhkan dari masing-masing situs AI, lalu klik <b>Simpan Provider</b>.</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50 bg-purple-950/20 hover:bg-purple-950/40 transition-colors">
+                                <td class="p-3 align-top"><span class="bg-purple-900 text-purple-300 px-2 py-1 rounded font-bold border border-purple-700 block text-center w-max"><i class="fa-solid fa-route mr-1"></i> ROUTING</span></td>
+                                <td class="p-3 align-top border-l border-slate-800/50 text-purple-100">Menyortir tipe *prompt* (berat, medium, ringan) ke model LLM yang paling optimal untuk efisiensi ketersediaan.</td>
+                                <td class="p-3 align-top border-l border-slate-800/50">Klik Tab <b>Model Routing</b>, tentukan model untuk tier Opus, Sonnet, dan Haiku dari daftar *dropdown*.</td>
+                            </tr>
+                            <tr class="bg-emerald-950/20 hover:bg-emerald-950/40 transition-colors">
+                                <td class="p-3 align-top"><span class="bg-emerald-900 text-emerald-300 px-2 py-1 rounded font-bold border border-emerald-700 block text-center w-max"><i class="fa-solid fa-desktop mr-1"></i> UI & ASISTEN</span></td>
+                                <td class="p-3 align-top border-l border-slate-800/50 text-emerald-100">Visual dashboard interaktif dengan mode perlindungan layar dan asisten chatbot pengembang bawaan.</td>
+                                <td class="p-3 align-top border-l border-slate-800/50">Gunakan menu ikon bulat melayang di sudut kanan bawah antarmuka ini untuk kontrol operasional instan.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-4 p-4 bg-slate-950 rounded-xl border border-amber-500/30 shadow-inner">
+                    <h4 class="text-amber-500 font-tech font-black text-[11px] md:text-sm mb-3 border-b border-slate-800 pb-2"><i class="fa-solid fa-code"></i> KREDIT PROGRAMMER</h4>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 w-full md:w-auto">
+                            <div class="relative w-12 h-12 flex justify-center items-center">
+                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                                    <div class="orbit-ring orbit-ring-1"></div>
+                                    <div class="orbit-ring orbit-ring-2"></div>
+                                    <div class="orbit-ring orbit-ring-3"></div>
+                                </div>
+                                <svg class="relative z-10 w-[30px] h-[30px]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <g class="ear-left"><polygon points="25,45 10,10 45,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="25,38 16,18 38,30" fill="#f472b6"/></g>
+                                    <g class="ear-right"><polygon points="75,45 90,10 55,30" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/><polygon points="75,38 84,18 62,30" fill="#f472b6"/></g>
+                                    <circle cx="50" cy="55" r="38" fill="#f8fafc" stroke="#06b6d4" stroke-width="2.5"/>
+                                    <path d="M 14 42 Q 50 25 86 42" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                                    <circle cx="50" cy="33" r="12" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/><circle cx="50" cy="33" r="4" fill="#020617"/><circle cx="44" cy="27" r="2" fill="#ffffff"/> 
+                                    <g class="eye-left"><ellipse cx="35" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="33" cy="48" r="2" fill="#ffffff"/><path d="M 28 45 Q 35 40 42 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                                    <g class="eye-right"><ellipse cx="65" cy="50" rx="5" ry="7" fill="#020617"/><circle cx="63" cy="48" r="2" fill="#ffffff"/><path d="M 58 45 Q 65 40 72 45" fill="none" stroke="#020617" stroke-width="1.5" stroke-linecap="round"/></g>
+                                    <ellipse cx="25" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/><ellipse cx="75" cy="62" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+                                    <polygon points="47,60 53,60 50,64" fill="#f472b6"/>
+                                    <path d="M 38 65 Q 44 72 50 66 Q 56 72 62 65" fill="none" stroke="#020617" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-cyan-400 font-bold font-tech text-sm uppercase tracking-wide">MOHAMAD HARTADI (ADI)</p>
+                                <p class="text-slate-400 text-[10px]">Software Engineer & UI/UX Architect</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 justify-center w-full md:w-auto mt-2 md:mt-0">
+                            <a href="https://www.facebook.com/m.hartadi" target="_blank" class="px-3 py-1.5 bg-blue-900/30 text-blue-400 border border-blue-500/50 rounded hover:bg-blue-900/50 flex items-center gap-1.5 transition-colors"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                            <a href="https://newbieonline7.blogspot.com/" target="_blank" class="px-3 py-1.5 bg-amber-900/30 text-amber-400 border border-amber-500/50 rounded hover:bg-amber-900/50 flex items-center gap-1.5 transition-colors"><i class="fa-solid fa-globe"></i> Blog Info</a>
+                            <a href="https://wa.me/6282231036047" target="_blank" class="px-3 py-1.5 bg-emerald-900/30 text-emerald-400 border border-emerald-500/50 rounded hover:bg-emerald-900/50 flex items-center gap-1.5 transition-colors"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KOTAK PROFIL DRAGGABLE -->
+    <div id="creatorModal" class="fixed inset-0 z-[1100] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 select-none">
+        <div id="draggablePanel" class="bg-slate-900 border-2 border-cyan-500 rounded-2xl w-full max-w-md p-5 absolute shadow-[0_0_50px_rgba(6,182,212,0.6)]">
+            <div id="dragHandle" class="drag-handle text-center pb-3 mb-4 border-b border-slate-800 flex flex-col items-center justify-center relative cursor-move">
+                <div class="w-12 h-12 md:w-16 md:h-16 bg-slate-950 rounded-full border-2 border-cyan-500 flex items-center justify-center text-cyan-400 text-xl md:text-2xl mt-4 mb-2 shadow-[0_0_15px_rgba(6,182,212,0.5)] relative">
+                    <i class="fa-solid fa-user-gear relative z-10"></i>
+                </div>
+                <h3 class="text-base md:text-xl font-black font-tech text-cyan-400 tracking-wider filter drop-shadow-[0_0_5px_rgba(6,182,212,0.8)]">MOHAMAD HARTADI (ADI)</h3>
+                <p class="text-[10px] md:text-xs font-mono font-bold text-slate-300 mt-1">Software Engineer & UI/UX Architect</p>
+                <button onclick="closeCreatorModal()" class="absolute top-0 right-0 text-slate-400 hover:text-red-400 text-3xl font-black p-1 cursor-pointer">&times;</button>
+            </div>
+            
+            <div class="space-y-3 font-mono text-[11px] md:text-sm font-bold">
+                <a href="https://www.facebook.com/m.hartadi" target="_blank" class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-blue-500/50 hover:border-blue-400 shadow-md">
+                    <i class="fa-brands fa-facebook text-blue-400 text-2xl w-8 text-center shrink-0"></i>
+                    <div class="min-w-0">
+                        <span class="block text-[8px] md:text-[9px] text-slate-400 uppercase">Profil Facebook Resmi</span>
+                        <span class="text-blue-400 font-bold block truncate">facebook.com/m.hartadi</span>
+                    </div>
+                </a>
+                
+                <a href="https://newbieonline7.blogspot.com/" target="_blank" class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-amber-500/50 hover:border-amber-400 shadow-md">
+                    <i class="fa-solid fa-globe text-amber-500 text-2xl w-8 text-center shrink-0"></i>
+                    <div class="min-w-0">
+                        <span class="block text-[8px] md:text-[9px] text-slate-400 uppercase">Blog & Portofolio</span>
+                        <span class="text-amber-400 font-bold block truncate">newbieonline7.blogspot.com</span>
+                    </div>
+                </a>
+                
+                <a href="https://wa.me/6282231036047" target="_blank" class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-emerald-500/50 hover:border-emerald-400 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-2xl w-8 text-center shrink-0"></i>
+                    <div class="min-w-0">
+                        <span class="block text-[8px] md:text-[9px] text-slate-400 uppercase">Kontak WhatsApp</span>
+                        <span class="text-emerald-400 font-bold block truncate">082231036047</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let activeVisualTheme = "dark";
+        let systemIdleTimeSeconds = 0;
+        let isScreensaverActive = false;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            runTimeSynchronization();
+            setupScreensaverWatchdog();
+            setupHolographicTooltips();
+            setupDraggableModal();
+            simulateLogs();
+            initMottoRotator(); // Panggil fungsi motto otomatis
+            
+            setTimeout(() => {
+                const loader = document.getElementById('startupLoader');
+                loader.classList.add('opacity-0');
+                setTimeout(() => loader.classList.add('hidden'), 700);
+            }, 2500); 
+        });
+
+        // ==========================================
+        // FUNGSI MOTTO ROTATOR OTOMATIS
+        // ==========================================
+        function initMottoRotator() {
+            const mottos = [
+                "\"Desain UI/UX adalah seni memadukan estetika visual dengan fungsionalitas yang presisi.\"",
+                "\"Analisis terstruktur menghasilkan fondasi aplikasi yang kokoh dan aman.\"",
+                "\"Rahasia universal 3-6-9: Harmoni dan efisiensi dalam arsitektur sistem.\"",
+                "\"Mengubah kerumitan logika teknis menjadi antarmuka yang elegan dan intuitif.\"",
+                "\"Inovasi sejati lahir dari dedikasi tiada henti dan eksplorasi lintas disiplin.\""
+            ];
+            let currentIdx = 0;
+            const mottoText = document.getElementById("mottoText");
+            const container = document.getElementById("mottoContainer");
+            
+            if(!mottoText || !container) return;
+
+            mottoText.innerHTML = mottos[currentIdx];
+            container.classList.remove("opacity-0");
+            container.classList.add("opacity-100");
+
+            setInterval(() => {
+                container.classList.remove("opacity-100");
+                container.classList.add("opacity-0");
+                
+                setTimeout(() => {
+                    currentIdx = (currentIdx + 1) % mottos.length;
+                    mottoText.innerHTML = mottos[currentIdx];
+                    container.classList.remove("opacity-0");
+                    container.classList.add("opacity-100");
+                }, 500); // Tunggu setengah detik saat fade out, baru ganti teks
+            }, 6000); // Ganti motto setiap 6 detik
+        }
+
+        function switchTab(tabId, btnContext) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden-ui'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden-ui');
+            if(btnContext) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.className = "nav-btn whitespace-nowrap flex-shrink-0 lg:w-full text-left px-4 py-2.5 md:py-3 rounded-xl text-[var(--text-main)] hover:bg-cyan-500/10 flex items-center transition-colors border border-transparent custom-holo-trigger");
+                btnContext.className = "nav-btn whitespace-nowrap flex-shrink-0 lg:w-full text-left px-4 py-2.5 md:py-3 rounded-xl bg-cyan-600 text-white flex items-center transition-colors shadow-md custom-holo-trigger";
+            }
+        }
+
+        function toggleThemeMode() {
+            const body = document.getElementById("appBody");
+            if (activeVisualTheme === "dark") {
+                body.classList.remove("theme-dark"); body.classList.add("theme-light");
+                document.getElementById("themeIcon").className = "fa-solid fa-sun text-sm text-amber-600";
+                document.getElementById("themeText").innerText = "LIGHT";
+                activeVisualTheme = "light";
+            } else {
+                body.classList.remove("theme-light"); body.classList.add("theme-dark");
+                document.getElementById("themeIcon").className = "fa-solid fa-moon text-sm";
+                document.getElementById("themeText").innerText = "DARK";
+                activeVisualTheme = "dark";
+            }
+        }
+
+        // ==========================================
+        // FUNGSI TOOLTIP CERDAS (Batas Layar & Auto-hide)
+        // ==========================================
+        function setupHolographicTooltips() {
+            const tipBox = document.getElementById("holoTooltipBox");
+            let tooltipTimeout;
+
+            document.querySelectorAll(".custom-holo-trigger").forEach(el => {
+                el.addEventListener("mouseenter", () => {
+                    tipBox.innerHTML = `<i class="fa-solid fa-microchip text-cyan-400 animate-pulse mr-1"></i> ${el.getAttribute("data-holo")}`;
+                    tipBox.style.display = "block";
+                    
+                    // Auto-hide untuk layar sentuh/mobile
+                    clearTimeout(tooltipTimeout);
+                    if (window.innerWidth < 1024) { 
+                        tooltipTimeout = setTimeout(() => { tipBox.style.display = "none"; }, 3500); 
+                    }
+                });
+                
+                el.addEventListener("mousemove", (e) => {
+                    let posX = e.clientX + 15; 
+                    let posY = e.clientY + 15;
+                    
+                    // Deteksi batas pinggir layar agar tooltip tidak terpotong
+                    const tipRect = tipBox.getBoundingClientRect();
+                    if (posX + tipRect.width > window.innerWidth) {
+                        posX = e.clientX - tipRect.width - 15;
+                    }
+                    if (posY + tipRect.height > window.innerHeight) {
+                        posY = e.clientY - tipRect.height - 15;
+                    }
+                    
+                    tipBox.style.left = Math.max(5, posX) + "px"; 
+                    tipBox.style.top = Math.max(5, posY) + "px";
+                });
+                
+                el.addEventListener("mouseleave", () => { 
+                    tipBox.style.display = "none"; 
+                    clearTimeout(tooltipTimeout);
+                });
+                
+                // Tambahan interaksi klik bagi layar smartphone yang sensitif
+                el.addEventListener("click", () => {
+                    clearTimeout(tooltipTimeout);
+                    if (window.innerWidth < 1024) { 
+                        tooltipTimeout = setTimeout(() => { tipBox.style.display = "none"; }, 3000); 
+                    }
+                });
+            });
+        }
+
+        function runTimeSynchronization() {
+            const dayArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const monthArr = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+            let tzName = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().toUpperCase() || "WIB";
+            
+            document.getElementById('lbl-timezone').innerText = tzName;
+            document.getElementById('scTimezoneDisplay').innerText = tzName;
+
+            setInterval(() => {
+                const current = new Date();
+                const dayStr = `${dayArr[current.getDay()]}, ${current.getDate()} ${monthArr[current.getMonth()]} ${current.getFullYear()}`;
+                
+                // Format agar detiknya selalu 2 digit (00:00:00)
+                const h = String(current.getHours()).padStart(2, '0');
+                const m = String(current.getMinutes()).padStart(2, '0');
+                const s = String(current.getSeconds()).padStart(2, '0');
+                const timeStr = `${h}:${m}:${s}`;
+                
+                document.getElementById('lbl-real-day').innerText = dayStr;
+                document.getElementById('lbl-real-clock').innerText = `${h}:${m}`;
+                
+                // Update Jam dan Tanggal di Chatbot
+                document.getElementById('chatDate').innerText = dayStr;
+                document.getElementById('chatTime').innerText = timeStr;
+                
+                if (isScreensaverActive) {
+                    document.getElementById('scClockDisplay').innerText = timeStr;
+                    document.getElementById('scDateDisplay').innerText = dayStr;
+                }
+            }, 1000);
+        }
+
+        function simulateLogs() {
+            const container = document.getElementById('logContainer');
+            const mocks = ["REQUEST: OPUS tier -> routed to nvidia_nim (450ms)", "REQUEST: HAIKU tier -> routed to ollama (120ms)", "REQUEST: SONNET tier -> routed to gemini (320ms)", "RESPONSE: Tool Use initiated by local LLM"];
+            setInterval(() => {
+                const time = new Date().toLocaleTimeString();
+                const msg = mocks[Math.floor(Math.random() * mocks.length)];
+                container.innerHTML += `<div class="text-slate-300"><span class="text-slate-500">[${time}]</span> ${msg}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 4000);
+        }
+        function clearLogs() { document.getElementById('logContainer').innerHTML = '<div class="text-slate-500">>> Logs cleared. Waiting for requests...</div>'; }
+
+        function toggleChatWindow() {
+            const cw = document.getElementById('chatWindow');
+            cw.classList.toggle('hidden'); cw.classList.toggle('flex');
+        }
+
+        // ==========================================
+        // HANDLER TOMBOL SHORTCUT PROGRAMMER CHATBOT
+        // ==========================================
+        function handleProgrammerShortcut() {
+            const container = document.getElementById("chatMessages");
+            
+            // Masukkan pesan seolah-olah user yang mengetik
+            container.innerHTML += `<div class="bg-cyan-600 text-white p-2 md:p-2.5 rounded-xl font-sans font-bold self-end max-w-[85%] ml-auto text-[11px] md:text-xs shadow-md border border-cyan-400 mt-2"> Profil Programmer </div>`;
+            container.scrollTop = container.scrollHeight;
+
+            // Masukkan balasan bot yang berisi link animasi
+            setTimeout(() => {
+                const linkUI = `
+                <div class="bg-slate-900/90 p-3 rounded-xl border-l-2 border-cyan-500 max-w-[90%] shadow-md mt-2 space-y-2.5 animate-fade-in">
+                    <span class="text-cyan-400 text-[10px] md:text-xs block font-black border-b border-cyan-900 pb-1.5"><i class="fa-solid fa-address-card"></i> KONEKSI PROGRAMMER:</span>
+                    
+                    <a href="https://www.facebook.com/m.hartadi" target="_blank" class="flex items-center gap-3 bg-blue-950/40 p-2 rounded border border-blue-500/30 hover:border-blue-400 hover:bg-blue-900/60 transition-all transform hover:scale-[1.02] text-blue-200 font-bold text-[10px] md:text-xs shadow-sm">
+                        <i class="fa-brands fa-facebook text-blue-500 text-xl w-6 text-center"></i> Profil Facebook
+                    </a>
+                    <a href="https://newbieonline7.blogspot.com/" target="_blank" class="flex items-center gap-3 bg-amber-950/40 p-2 rounded border border-amber-500/30 hover:border-amber-400 hover:bg-amber-900/60 transition-all transform hover:scale-[1.02] text-amber-200 font-bold text-[10px] md:text-xs shadow-sm">
+                        <i class="fa-solid fa-globe text-amber-500 text-xl w-6 text-center"></i> Web Portofolio
+                    </a>
+                    <a href="https://wa.me/6282231036047" target="_blank" class="flex items-center gap-3 bg-emerald-950/40 p-2 rounded border border-emerald-500/30 hover:border-emerald-400 hover:bg-emerald-900/60 transition-all transform hover:scale-[1.02] text-emerald-200 font-bold text-[10px] md:text-xs shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-emerald-500 text-xl w-6 text-center"></i> Kontak WhatsApp
+                    </a>
+                </div>`;
+                
+                container.innerHTML += linkUI;
+                container.scrollTop = container.scrollHeight;
+            }, 500);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById("chatInput"); const q = input.value.trim(); if(!q) return;
+            const container = document.getElementById("chatMessages");
+            
+            container.innerHTML += `<div class="bg-cyan-600 text-white p-2 md:p-2.5 rounded-xl font-sans font-bold self-end max-w-[85%] ml-auto text-[11px] md:text-xs shadow-md border border-cyan-400"> ${q} </div>`;
+            
+            setTimeout(() => {
+                let clean = q.toLowerCase();
+                let ans = `<span class="text-red-400"><i class="fa-solid fa-triangle-exclamation"></i> Perintah tidak dikenali.</span> Coba <b class="text-amber-400">'cara setting gemini'</b> atau klik tombol shortcut di atas.`;
+                
+                if(clean.includes('gemini')) ans = "Untuk Gemini, dapatkan kunci dari Google AI Studio. Masukkan ke kolom <b>GEMINI_API_KEY</b> di tab Providers, lalu pilih model seperti 'gemini-3.1-flash-lite'.";
+                else if(clean.includes('routing')) ans = "<b>Model Routing</b> memungkinkan Anda memecah beban tugas. Tugas rumit (Opus) ke provider berbayar, tugas ringan (Haiku) ke lokal Ollama untuk menghemat *cost*.";
+                else if(clean.includes('port')) ans = "Secara default proksi ini berjalan di port <b>8082</b>. Pastikan ekstensi VS Code Anda dikonfigurasi mengarah ke <code>http://localhost:8082</code>.";
+                else if(clean.includes('programmer')) { handleProgrammerShortcut(); input.value = ""; return; }
+
+                container.innerHTML += `<div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-700 max-w-[85%] text-slate-100 font-mono text-xs shadow-md border-l-2 border-cyan-500">${ans}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 400);
+            input.value = "";
+        }
+
+        function setupScreensaverWatchdog() {
+            const interrupt = () => {
+                systemIdleTimeSeconds = 0;
+                if(isScreensaverActive) {
+                    isScreensaverActive = false;
+                    const scNode = document.getElementById("monsoonTechScreensaver");
+                    scNode.classList.remove("opacity-100"); scNode.classList.add("opacity-0");
+                    setTimeout(() => scNode.classList.add("hidden"), 700);
+                }
+            };
+            window.onmousemove = interrupt; window.onkeypress = interrupt; window.ontouchstart = interrupt;
+            setInterval(() => {
+                systemIdleTimeSeconds++;
+                if(systemIdleTimeSeconds >= 120 && !isScreensaverActive) triggerScreensaverManual();
+            }, 1000);
+        }
+
+        function triggerScreensaverManual() {
+            isScreensaverActive = true;
+            const scNode = document.getElementById("monsoonTechScreensaver");
+            scNode.classList.remove("hidden");
+            setTimeout(() => { scNode.classList.remove("opacity-0"); scNode.classList.add("opacity-100"); }, 50);
+        }
+
+        function setupDraggableModal() {
+            const panel = document.getElementById("draggablePanel");
+            const handle = document.getElementById("dragHandle");
+            let isDragging = false, startX, startY, initX, initY;
+            if (handle && panel) {
+                handle.addEventListener("mousedown", (e) => {
+                    if(e.target.closest('button')) return; 
+                    isDragging = true; startX = e.clientX; startY = e.clientY;
+                    initX = panel.offsetLeft; initY = panel.offsetTop; 
+                });
+                document.addEventListener("mousemove", (e) => {
+                    if (!isDragging) return;
+                    panel.style.left = (initX + (e.clientX - startX)) + "px"; panel.style.top = (initY + (e.clientY - startY)) + "px";
+                    panel.style.transform = "none";
+                });
+                document.addEventListener("mouseup", () => { isDragging = false; });
+            }
+        }
+
+        function openCreatorModal() { document.getElementById('creatorModal').classList.remove('hidden'); }
+        function closeCreatorModal() { document.getElementById('creatorModal').classList.add('hidden'); }
+    </script>
+</body>
+</html>
